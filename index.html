@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #ffe4ec, #ff9acb, #c77dff);
+}
+
+/* Floating decorations */
+.decor {
+  position: absolute;
+  animation: float 8s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(110vh) rotate(0deg) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) rotate(360deg) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Main Card */
+.card {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  padding: 50px 70px;
+  text-align: center;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+  color: white;
+  z-index: 2;
+  border: 2px solid rgba(255,255,255,0.3);
+}
+
+.card h1 {
+  font-family: "Pacifico", cursive;
+  font-size: 2.8rem;
+  margin-bottom: 15px;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff; }
+  to { text-shadow: 0 0 25px #ff4d8d; }
+}
+
+.card p {
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+  opacity: 0.9;
+}
+
+/* Buttons */
+.btn {
+  padding: 12px 32px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin: 8px;
+  transition: 0.3s;
+}
+
+.yes {
+  background: linear-gradient(45deg, #ff4d8d, #ff85c0);
+  color: white;
+  box-shadow: 0 10px 20px rgba(255, 77, 141, 0.4);
+}
+
+.no {
+  background: white;
+  color: #ff4d8d;
+}
+
+.btn:hover {
+  transform: scale(1.15);
+}
+
+/* Popup */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+.popup-box {
+  background: linear-gradient(135deg, #fff0f6, #ffe3f0);
+  padding: 35px 55px;
+  border-radius: 25px;
+  text-align: center;
+  animation: pop 0.4s ease;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.popup-box h2 {
+  font-family: "Pacifico", cursive;
+  color: #ff4d8d;
+  font-size: 2rem;
+}
+
+.popup-box p {
+  margin-top: 10px;
+  font-size: 1.1rem;
+}
+
+.popup-box button {
+  margin-top: 18px;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(45deg, #ff4d8d, #ff85c0);
+  color: white;
+  cursor: pointer;
+}
+
+@keyframes pop {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<script>
+const icons = ["❤️","💖","🌸","🎀","💐","✨"];
+for (let i = 0; i < 40; i++) {
+  const el = document.createElement("div");
+  el.classList.add("decor");
+  el.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+  el.style.left = Math.random() * 100 + "vw";
+  el.style.fontSize = (14 + Math.random() * 28) + "px";
+  el.style.animationDuration = (4 + Math.random() * 6) + "s";
+  document.body.appendChild(el);
+}
+</script>
+
+<div class="card">
+  <h1>Will you be my Valentine? 💖</h1>
+  <p>You make my world brighter every day 🌸</p>
+  <button class="btn yes" onclick="showPopup()">Yes 💕</button>
+  <button class="btn no" id="noBtn">No 💔</button>
+</div>
+
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <h2>Yay! 💖</h2>
+    <p>I knew you’d say YES 😘🌹</p>
+    <button onclick="closePopup()">Close</button>
+  </div>
+</div>
+
+<script>
+function showPopup() {
+  document.getElementById("popup").style.display = "flex";
+}
+
+function closePopup() {
+  document.getElementById("popup").style.display = "none";
+}
+
+/* Funny No button movement */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.position = "absolute";
+  noBtn.style.left = Math.random() * 80 + "vw";
+  noBtn.style.top = Math.random() * 80 + "vh";
+});
+</script>
+
+</body>
+</html>
